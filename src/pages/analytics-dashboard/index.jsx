@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
 import Header from '../../components/ui/Header';
 import Sidebar from '../../components/ui/Sidebar';
 import MetricsCard from './components/MetricsCard';
@@ -20,6 +21,21 @@ const AnalyticsDashboard = () => {
     end: '2024-08-22'
   });
   const [isLoading, setIsLoading] = useState(false);
+  const pageRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from('.analytics-card', {
+        opacity: 0,
+        y: 20,
+        stagger: 0.08,
+        duration: 0.5,
+        ease: 'power2.out',
+        delay: 0.1,
+      });
+    }, pageRef);
+    return () => ctx.revert();
+  }, []);
 
   // Mock data for metrics cards
   const metricsData = [
@@ -233,7 +249,7 @@ const AnalyticsDashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div ref={pageRef} className="min-h-screen bg-background">
       <Sidebar 
         isCollapsed={sidebarCollapsed} 
         onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)} 
@@ -241,7 +257,7 @@ const AnalyticsDashboard = () => {
       <div className="transition-all duration-300 lg:ml-16">
         <Header />
         
-        <main className="p-6 pb-20 lg:pb-6">
+        <main className="p-6 pb-20 lg:pb-6 pt-20 lg:pt-6">
           {/* Page Header */}
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-8">
             <div>
@@ -284,16 +300,17 @@ const AnalyticsDashboard = () => {
               {/* Key Metrics */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {metricsData?.map((metric, index) => (
-                  <MetricsCard
-                    key={index}
-                    title={metric?.title}
-                    value={metric?.value}
-                    change={metric?.change}
-                    changeType={metric?.changeType}
-                    icon={metric?.icon}
-                    trend={metric?.trend}
-                    subtitle={metric?.subtitle}
-                  />
+                  <div key={index} className="analytics-card">
+                    <MetricsCard
+                      title={metric?.title}
+                      value={metric?.value}
+                      change={metric?.change}
+                      changeType={metric?.changeType}
+                      icon={metric?.icon}
+                      trend={metric?.trend}
+                      subtitle={metric?.subtitle}
+                    />
+                  </div>
                 ))}
               </div>
 

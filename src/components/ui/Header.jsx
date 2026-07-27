@@ -9,6 +9,8 @@ const PAGE_TITLES = {
   '/booking-management': 'Bookings',
   '/integration-management': 'Integrations',
   '/payment-processing': 'Payments',
+  '/conversations': 'Conversations',
+  '/settings': 'Settings',
 };
 
 export default function Header() {

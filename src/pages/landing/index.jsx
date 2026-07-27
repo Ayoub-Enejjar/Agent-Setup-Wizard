@@ -68,45 +68,46 @@ const LandingPage = () => {
       </nav>
 
       {/* HERO */}
-      <section style={{ position:'relative', minHeight:'100vh', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'8rem clamp(1.5rem,5vw,6rem) 5rem', textAlign:'center', overflow:'hidden' }}>
-        <div className="orb animate-float-slow" style={{ width:700, height:700, top:'-15%', left:'-10%', background:'radial-gradient(circle, rgba(139,92,246,0.45) 0%, transparent 70%)' }} />
-        <div className="orb animate-float-med" style={{ width:550, height:550, top:'25%', right:'-8%', background:'radial-gradient(circle, rgba(99,102,241,0.35) 0%, transparent 70%)', animationDelay:'3s' }} />
-        <div className="orb animate-float-slow" style={{ width:450, height:450, bottom:'-8%', left:'25%', background:'radial-gradient(circle, rgba(168,255,62,0.12) 0%, transparent 70%)', animationDelay:'6s' }} />
-        <div style={{ position:'absolute', inset:0, opacity:0.025, backgroundImage:'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)', backgroundSize:'60px 60px', pointerEvents:'none' }} />
+      <section style={{ position:'relative', minHeight:'100vh', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', padding:'8rem clamp(1.5rem,5vw,6rem) 5rem', textAlign:'center', overflow:'hidden' }} className="mesh-bg">
+        <div className="grid-pattern" />
+        <div className="orb animate-float-slow" style={{ width:700, height:700, top:'-15%', left:'-10%', background:'radial-gradient(circle, rgba(139,92,246,0.3) 0%, transparent 70%)' }} />
+        <div className="orb animate-float-med" style={{ width:550, height:550, top:'25%', right:'-8%', background:'radial-gradient(circle, rgba(99,102,241,0.22) 0%, transparent 70%)', animationDelay:'3s' }} />
+        <div className="orb animate-float-slow" style={{ width:450, height:450, bottom:'-8%', left:'25%', background:'radial-gradient(circle, rgba(168,255,62,0.08) 0%, transparent 70%)', animationDelay:'6s' }} />
 
-        <div style={{ position:'relative', maxWidth:860, margin:'0 auto' }}>
-          <div className="animate-fade-up" style={{ display:'inline-flex', alignItems:'center', gap:'0.5rem', background:'rgba(139,92,246,0.1)', border:'1px solid rgba(139,92,246,0.25)', borderRadius:'100px', padding:'0.4rem 1.1rem', marginBottom:'2.25rem' }}>
-            <span style={{ width:7, height:7, borderRadius:'50%', background:'#a8ff3e', display:'inline-block', boxShadow:'0 0 8px rgba(168,255,62,0.6)' }} />
-            <span style={{ fontSize:'0.75rem', fontWeight:600, letterSpacing:'0.12em', textTransform:'uppercase', color:'#c4b5fd' }}>AI Agent Platform</span>
+        <div style={{ position:'relative', maxWidth:960, margin:'0 auto' }}>
+          <div className="animate-fade-up" style={{ display:'inline-flex', alignItems:'center', gap:'0.5rem', background:'rgba(139,92,246,0.06)', border:'1px solid rgba(139,92,246,0.18)', borderRadius:'100px', padding:'0.45rem 1.25rem', marginBottom:'2.5rem', backdropFilter: 'blur(8px)' }}>
+            <span style={{ width:6, height:6, borderRadius:'50%', background:'#a8ff3e', display:'inline-block', boxShadow:'0 0 8px rgba(168,255,62,0.8)' }} />
+            <span style={{ fontSize:'0.72rem', fontWeight:700, letterSpacing:'0.12em', textTransform:'uppercase', color:'#c4b5fd', fontFamily: 'Syne, sans-serif' }}>Enterprise Voice AI Agent Platform</span>
           </div>
 
-          <h1 className="animate-fade-up delay-100" style={{ fontFamily:'Instrument Serif, serif', fontSize:'clamp(3.2rem, 8.5vw, 7.5rem)', fontWeight:400, lineHeight:0.98, letterSpacing:'-0.035em', marginBottom:'2rem' }}>
-            Build agents that<br/><span style={{ fontStyle:'italic', color:'#c4b5fd' }}>handle your</span><br/>business.
+          <h1 className="animate-fade-up delay-100" style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(3rem, 7.5vw, 6.2rem)', fontWeight:800, lineHeight:1.05, letterSpacing:'-0.04em', marginBottom:'2.25rem' }}>
+            Build agents that <br/>
+            <span className="text-gradient-violet">handle your</span> business.
           </h1>
 
-          <p className="animate-fade-up delay-200" style={{ fontSize:'clamp(1rem, 2vw, 1.2rem)', color:'rgba(245,243,239,0.5)', maxWidth:520, margin:'0 auto 2.75rem', lineHeight:1.75 }}>
-            Set up an AI assistant in minutes — it books, answers, and follows up with your customers around the clock.
+          <p className="animate-fade-up delay-200" style={{ fontSize:'clamp(0.95rem, 1.8vw, 1.15rem)', color:'rgba(200,190,230,0.6)', maxWidth:580, margin:'0 auto 3rem', lineHeight:1.8 }}>
+            Deploy custom conversational AI assistants to WhatsApp, Instagram, or Web Chat in minutes. Automate bookings, capture leads, and answer customer FAQs 24/7.
           </p>
 
-          <div className="animate-fade-up delay-300" style={{ display:'flex', gap:'0.85rem', justifyContent:'center', flexWrap:'wrap', marginBottom:'4rem' }}>
-            <button className="btn-volt" style={{ fontSize:'0.95rem', padding:'0.9rem 2.25rem' }} onClick={() => navigate('/agent-setup-wizard')}>
+          <div className="animate-fade-up delay-300" style={{ display:'flex', gap:'1rem', justifyContent:'center', flexWrap:'wrap', marginBottom:'4.5rem' }}>
+            <button className="btn-volt" style={{ fontSize:'0.92rem', padding:'0.85rem 2.2rem' }} onClick={() => navigate('/agent-setup-wizard')}>
               Create your agent <ArrowRight size={16} style={{ marginLeft:4 }}/>
             </button>
-            <button className="btn-ghost" style={{ fontSize:'0.95rem', padding:'0.9rem 2rem' }}>
-              <Play size={14} fill="currentColor" style={{ marginRight:6 }}/> Watch demo
+            <button className="btn-ghost" style={{ fontSize:'0.92rem', padding:'0.85rem 2rem' }}>
+              <Play size={13} fill="currentColor" style={{ marginRight:6 }}/> Watch demo
             </button>
           </div>
 
-          <div className="animate-fade-up delay-400" style={{ display:'flex', gap:'0.5rem', justifyContent:'center', flexWrap:'wrap' }}>
+          <div className="animate-fade-up delay-400" style={{ display:'flex', gap:'0.6rem', justifyContent:'center', flexWrap:'wrap' }}>
             {['Setup in 3 steps','No code needed','24/7 active','100+ integrations'].map(s => (
-              <span key={s} style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.07)', borderRadius:'100px', padding:'0.4rem 1rem', fontSize:'0.78rem', color:'rgba(245,243,239,0.45)' }}>{s}</span>
+              <span key={s} className="badge-violet" style={{ textTransform: 'none', letterSpacing: 'normal' }}>{s}</span>
             ))}
           </div>
         </div>
 
-        <div style={{ position:'absolute', bottom:'2.5rem', left:'50%', transform:'translateX(-50%)', display:'flex', flexDirection:'column', alignItems:'center', gap:'0.4rem', color:'rgba(245,243,239,0.15)', fontSize:'0.65rem', letterSpacing:'0.15em' }}>
-          <div style={{ width:1, height:48, background:'linear-gradient(to bottom, transparent, rgba(139,92,246,0.4))' }} />
-          SCROLL
+        <div style={{ position:'absolute', bottom:'2rem', left:'50%', transform:'translateX(-50%)', display:'flex', flexDirection:'column', alignItems:'center', gap:'0.4rem', color:'rgba(200,190,230,0.2)', fontSize:'0.65rem', letterSpacing:'0.15em', fontFamily: 'Syne, sans-serif', fontWeight: 600 }}>
+          <div style={{ width:1, height:40, background:'linear-gradient(to bottom, transparent, rgba(139,92,246,0.3))' }} />
+          SCROLL TO EXPLORE
         </div>
       </section>
 
@@ -115,7 +116,7 @@ const LandingPage = () => {
         <div style={{ maxWidth:1200, margin:'0 auto', display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(160px, 1fr))', gap:0 }}>
           {stats.map((s, i) => (
             <div key={s.label} style={{ padding:'2.5rem 1.5rem', textAlign:'center', borderRight: i < stats.length-1 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
-              <div style={{ fontFamily:'Instrument Serif, serif', fontSize:'clamp(2rem,4vw,2.8rem)', fontWeight:400, letterSpacing:'-0.03em', color:'#f5f3ef', marginBottom:'0.25rem' }}>{s.value}</div>
+              <div style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(2rem,4vw,2.8rem)', fontWeight:400, letterSpacing:'-0.03em', color:'#f5f3ef', marginBottom:'0.25rem' }}>{s.value}</div>
               <div style={{ fontSize:'0.82rem', fontWeight:600, color:'rgba(245,243,239,0.5)', marginBottom:'0.15rem' }}>{s.label}</div>
               <div style={{ fontSize:'0.72rem', color:'rgba(245,243,239,0.25)' }}>{s.sub}</div>
             </div>
@@ -141,7 +142,7 @@ const LandingPage = () => {
         <div style={{ maxWidth:1100, margin:'0 auto' }}>
           <div className="reveal" style={{ marginBottom:'5rem' }}>
             <p className="section-label" style={{ marginBottom:'1rem' }}>How it works</p>
-            <h2 style={{ fontFamily:'Instrument Serif, serif', fontSize:'clamp(2rem,5vw,3.5rem)', fontWeight:400, letterSpacing:'-0.03em' }}>
+            <h2 style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(2rem,5vw,3.5rem)', fontWeight:400, letterSpacing:'-0.03em' }}>
               From zero to live<br/><span style={{ fontStyle:'italic', color:'#c4b5fd' }}>in three steps.</span>
             </h2>
           </div>
@@ -154,7 +155,7 @@ const LandingPage = () => {
               const StepIcon = stepIcons[i];
               return (
                 <div key={step.n} className="reveal" style={{ display:'flex', gap:'clamp(2rem,5vw,6rem)', alignItems:'flex-start', padding:'3rem 0', borderTop:'1px solid rgba(255,255,255,0.07)' }}>
-                  <div style={{ fontFamily:'Instrument Serif, serif', fontSize:'clamp(3rem,7vw,5rem)', fontWeight:400, color:'rgba(255,255,255,0.06)', lineHeight:1, flexShrink:0, minWidth:80 }}>{step.n}</div>
+                  <div style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(3rem,7vw,5rem)', fontWeight:400, color:'rgba(255,255,255,0.06)', lineHeight:1, flexShrink:0, minWidth:80 }}>{step.n}</div>
                   <div style={{ paddingTop:'0.5rem', flex:1 }}>
                     <h3 style={{ fontSize:'clamp(1.2rem,3vw,1.6rem)', fontWeight:600, marginBottom:'0.75rem', letterSpacing:'-0.02em' }}>{step.title}</h3>
                     <p style={{ color:'rgba(245,243,239,0.45)', lineHeight:1.7, maxWidth:500, fontSize:'0.95rem' }}>{step.desc}</p>
@@ -176,7 +177,7 @@ const LandingPage = () => {
           <div className="reveal" style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', flexWrap:'wrap', gap:'1rem' }}>
             <div>
               <p className="section-label" style={{ marginBottom:'0.75rem' }}>Agent templates</p>
-              <h2 style={{ fontFamily:'Instrument Serif, serif', fontSize:'clamp(2rem,5vw,3.2rem)', fontWeight:400, letterSpacing:'-0.03em' }}>Pick your starting point.</h2>
+              <h2 style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(2rem,5vw,3.2rem)', fontWeight:400, letterSpacing:'-0.03em' }}>Pick your starting point.</h2>
             </div>
             <button className="btn-ghost" style={{ fontSize:'0.82rem' }} onClick={() => navigate('/agent-setup-wizard')}>Browse all <ArrowRight size={14} style={{ marginLeft:4 }}/></button>
           </div>
@@ -219,7 +220,7 @@ const LandingPage = () => {
         <div style={{ maxWidth:1100, margin:'0 auto' }}>
           <div className="reveal" style={{ textAlign:'center', marginBottom:'4rem' }}>
             <p className="section-label" style={{ marginBottom:'0.75rem' }}>Capabilities</p>
-            <h2 style={{ fontFamily:'Instrument Serif, serif', fontSize:'clamp(2rem,5vw,3.2rem)', fontWeight:400, letterSpacing:'-0.03em' }}>
+            <h2 style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(2rem,5vw,3.2rem)', fontWeight:400, letterSpacing:'-0.03em' }}>
               Everything your agent<br/><span style={{ fontStyle:'italic', color:'#c4b5fd' }}>needs to succeed.</span>
             </h2>
           </div>
@@ -254,7 +255,7 @@ const LandingPage = () => {
               </div>
             ))}
           </div>
-          <p style={{ fontFamily:'Instrument Serif, serif', fontSize:'clamp(1.4rem,3vw,2rem)', fontWeight:400, fontStyle:'italic', color:'rgba(245,243,239,0.35)', lineHeight:1.6, maxWidth:600, margin:'0 auto' }}>
+          <p style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(1.4rem,3vw,2rem)', fontWeight:400, fontStyle:'italic', color:'rgba(245,243,239,0.35)', lineHeight:1.6, maxWidth:600, margin:'0 auto' }}>
             "We replaced three support agents with one Rocket.new AI — response times dropped 80% and bookings doubled."
           </p>
           <p style={{ marginTop:'1rem', fontSize:'0.82rem', color:'rgba(245,243,239,0.3)' }}>— Maria S., Salon Owner</p>
@@ -269,7 +270,7 @@ const LandingPage = () => {
             <div style={{ margin:'0 auto 1.5rem', width:56, height:56 }}>
               <LogoMark size={56} />
             </div>
-            <h2 style={{ fontFamily:'Instrument Serif, serif', fontSize:'clamp(2rem,5vw,3rem)', fontWeight:400, letterSpacing:'-0.03em', marginBottom:'1rem' }}>Ready to build yours?</h2>
+            <h2 style={{ fontFamily:'Syne, sans-serif', fontSize:'clamp(2rem,5vw,3rem)', fontWeight:400, letterSpacing:'-0.03em', marginBottom:'1rem' }}>Ready to build yours?</h2>
             <p style={{ color:'rgba(245,243,239,0.45)', marginBottom:'2rem', lineHeight:1.7 }}>Join thousands of businesses using Rocket.new to automate their customer interactions.</p>
             <button className="btn-volt" style={{ fontSize:'1rem', padding:'0.9rem 2.25rem' }} onClick={() => navigate('/agent-setup-wizard')}>
               Start building — it's free <ArrowRight size={16} style={{ marginLeft:4 }}/>

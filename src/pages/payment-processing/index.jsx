@@ -308,7 +308,7 @@ const PaymentProcessing = () => {
       <div className="transition-all duration-300 lg:ml-16">
         <Header />
         
-        <main className="p-6 pb-20 lg:pb-6">
+        <main className="p-6 pb-20 lg:pb-6 pt-20 lg:pt-6">
           <div className="max-w-7xl mx-auto space-y-6">
             {/* Page Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

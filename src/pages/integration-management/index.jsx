@@ -318,7 +318,7 @@ const IntegrationManagement = () => {
           </div>
 
           {/* Quick Setup Guide */}
-          <div className="bg-gradient-secondary rounded-lg p-6 text-secondary-foreground">
+          <div className="bg-gradient-secondary rounded-xl p-6" style={{ borderRadius: 16 }}>
             <div className="flex items-start space-x-4">
               <div className="w-12 h-12 bg-secondary-foreground/10 rounded-lg flex items-center justify-center flex-shrink-0">
                 <Icon name="Rocket" size={24} className="text-secondary-foreground" />

@@ -209,4 +209,75 @@ export async function streamChatWithAgent(messages, agentConfig, onChunk) {
   return fullContent || 'I apologize, I couldn\'t generate a response. Please try again.';
 }
 
+/**
+ * Analyze chat history and extract structured lead/customer data
+ */
+export async function extractDataFromConversation(messages) {
+  if (!MISTRAL_API_KEY || MISTRAL_API_KEY === 'your-mistral-api-key-here') {
+    throw new Error('Mistral API key not configured.');
+  }
+
+  const chatLogs = messages
+    .map(m => `${m.role === 'user' ? 'Customer' : 'Assistant'}: ${m.content}`)
+    .join('\n');
+
+  const extractionPrompt = `You are a data extraction AI. Analyze the following conversation between a Customer and an Assistant. Extract structured business lead details.
+
+Conversation:
+\"\"\"
+${chatLogs}
+\"\"\"
+
+Respond ONLY with a valid JSON object matching the following structure. Do not include markdown code block syntax (like \`\`\`json) or any pre/post text. Only return the raw JSON:
+{
+  "name": "Customer Name (or 'Unknown')",
+  "email": "Email Address (or 'Not provided')",
+  "phone": "Phone Number (or 'Not provided')",
+  "interest": "Products or services they expressed interest in",
+  "request": "Any specific appointment, booking, order, or request details",
+  "sentiment": "Positive / Neutral / Negative",
+  "summary": "A 1-2 sentence summary of their needs and interaction status"
+}`;
+
+  const response = await fetch(MISTRAL_API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${MISTRAL_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: 'mistral-small-latest',
+      messages: [{ role: 'user', content: extractionPrompt }],
+      max_tokens: 300,
+      temperature: 0.2,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to extract data: ${response.status}`);
+  }
+
+  const data = await response.json();
+  const rawText = data.choices?.[0]?.message?.content || '{}';
+  
+  // Clean JSON markup if any
+  const cleanedText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
+  
+  try {
+    return JSON.parse(cleanedText);
+  } catch (e) {
+    console.error("Failed to parse JSON from Mistral:", cleanedText);
+    return {
+      name: 'Unknown',
+      email: 'Not provided',
+      phone: 'Not provided',
+      interest: 'Undetermined',
+      request: 'None',
+      sentiment: 'Neutral',
+      summary: 'Failed to parse conversation log.'
+    };
+  }
+}
+
 export { buildSystemPrompt };
+

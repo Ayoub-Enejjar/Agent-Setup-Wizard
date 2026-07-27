@@ -12,6 +12,8 @@ import AgentSetupWizard from './pages/agent-setup-wizard';
 import PaymentProcessing from './pages/payment-processing';
 import LoginScreen from './pages/login-screen';
 import RegistrationScreen from './pages/registration-screen';
+import Conversations from './pages/conversations';
+import Settings from './pages/settings';
 
 const Routes = () => {
   return (
@@ -26,6 +28,8 @@ const Routes = () => {
           <Route path="/booking-management" element={<BookingManagement />} />
           <Route path="/integration-management" element={<IntegrationManagement />} />
           <Route path="/payment-processing" element={<PaymentProcessing />} />
+          <Route path="/conversations" element={<Conversations />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="/login-screen" element={<LoginScreen />} />
           <Route path="/registration-screen" element={<RegistrationScreen />} />
           <Route path="*" element={<NotFound />} />
